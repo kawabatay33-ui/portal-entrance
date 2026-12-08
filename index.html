@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>申請ポータル</title>
+<meta name="apple-mobile-web-app-title" content="申請ポータル">
+<link rel="apple-touch-icon" href="icons/B-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/B-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // 申請用ポータル（本番）
+  var APP_URL = 'https://script.google.com/a/macros/ssh-minna.com/s/AKfycbwfltsL4bIzf-ihTlKJouHWp7JRUD7RS8SXyTuJ7URfgcAIwhpL_FDnEeOI82xCSUoO/exec';
+  // ホーム画面のアイコンから開いたとき（?go=1）は、すぐアプリへ移動する。
+  // 初めて開いたときは説明を出し、登録されるURLだけ ?go=1 に差し替えておく。
+  if (/[?&]go=1/.test(location.search)) {
+    location.replace(APP_URL);
+  } else {
+    try { history.replaceState(null, '', '?go=1'); } catch (e) {}
+  }
+</script>
+<style>
+  body { margin: 0; padding: 20px; font-family: "游ゴシック", "Yu Gothic", sans-serif; font-weight: 700; color: #111; background: #fff; font-size: 18px; line-height: 1.7; }
+  main { max-width: 480px; margin: 0 auto; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 25px; }
+  h1 { font-size: 24px; margin: 8px 0 16px; }
+  section { text-align: left; border: 2px solid #17493f; border-radius: 12px; padding: 4px 16px 12px; margin-bottom: 16px; }
+  h2 { font-size: 19px; color: #17493f; margin: 10px 0 4px; }
+  ol { margin: 0; padding-left: 1.4em; }
+  a { display: block; background: #17493f; color: #fff; text-decoration: none; border-radius: 12px; padding: 14px; font-size: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/B-180.png" alt="申請ポータルのアイコン">
+  <h1>ホーム画面に追加してください</h1>
+  <section>
+    <h2>iPhone（Safari）</h2>
+    <ol>
+      <li>共有ボタン（四角と上向き矢印）を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>右上の「追加」を押す</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Android（Chrome）</h2>
+    <ol>
+      <li>右上の「︙」を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>「追加」を押す</li>
+    </ol>
+  </section>
+  <a id="open" href="#">追加せずに開く</a>
+</main>
+<script>document.getElementById('open').href = APP_URL;</script>
+</body>
+</html>
