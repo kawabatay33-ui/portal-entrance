@@ -12,19 +12,34 @@
 <script>
   // 申請用ポータル（本番）
   var APP_URL = 'https://script.google.com/a/macros/ssh-minna.com/s/AKfycbwfltsL4bIzf-ihTlKJouHWp7JRUD7RS8SXyTuJ7URfgcAIwhpL_FDnEeOI82xCSUoO/exec';
-  // ホーム画面のアイコンから開いたとき（?go=1）は、すぐアプリへ移動する。
-  // 初めて開いたときは説明を出し、登録されるURLだけ ?go=1 に差し替えておく。
-  if (/[?&]go=1/.test(location.search)) {
-    location.replace(APP_URL);
-  } else {
+  // すぐアプリへ移動するのは、ホーム画面から開いたときだけ。
+  //  ・ウェブアプリとして開いた（standalone）
+  //  ・または ?go=1 で、このブラウザで説明を一度見ている
+  // メールやLINEからブラウザを切り替えて ?go=1 が引き継がれても、
+  // そのブラウザでは初めてなので、説明が出る。
+  (function () {
+    var KEY = 'entranceSeen';
+    var standalone = navigator.standalone === true ||
+      (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (standalone || (seen && /[?&]go=1/.test(location.search))) {
+      location.replace(APP_URL);
+      return;
+    }
+    // Androidのアプリ内タブはChromeと記録を共有するので、「見た」を残さない
+    if (!/^android-app:/.test(document.referrer)) {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
     try { history.replaceState(null, '', '?go=1'); } catch (e) {}
-  }
+  })();
 </script>
 <style>
   body { margin: 0; padding: 20px; font-family: "游ゴシック", "Yu Gothic", sans-serif; font-weight: 700; color: #111; background: #fff; font-size: 18px; line-height: 1.7; }
   main { max-width: 480px; margin: 0 auto; text-align: center; }
   img { width: 112px; height: 112px; border-radius: 25px; }
   h1 { font-size: 24px; margin: 8px 0 16px; }
+  p { margin: 20px 0 8px; font-size: 20px; }
   section { text-align: left; border: 2px solid #17493f; border-radius: 12px; padding: 4px 16px 12px; margin-bottom: 16px; }
   h2 { font-size: 19px; color: #17493f; margin: 10px 0 4px; }
   ol { margin: 0; padding-left: 1.4em; }
@@ -34,7 +49,9 @@
 <body>
 <main>
   <img src="icons/B-180.png" alt="申請ポータルのアイコン">
-  <h1>ホーム画面に追加してください</h1>
+  <h1>申請ポータル</h1>
+  <a id="open" href="#">申請ポータルを開く</a>
+  <p>まだの方は、ホーム画面に追加してください</p>
   <section>
     <h2>iPhone（Safari）</h2>
     <ol>
@@ -51,7 +68,6 @@
       <li>「追加」を押す</li>
     </ol>
   </section>
-  <a id="open" href="#">追加せずに開く</a>
 </main>
 <script>document.getElementById('open').href = APP_URL;</script>
 </body>
