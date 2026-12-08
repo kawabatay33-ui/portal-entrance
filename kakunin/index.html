@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>確認ポータル</title>
+<meta name="apple-mobile-web-app-title" content="確認ポータル">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // 確認ポータル（本番）
+  var APP_URL = 'https://script.google.com/a/macros/ssh-minna.com/s/AKfycbzmw-YGBZEx7jFr8cFL5HRPYZrZ-nAGVsxADCrnJCoJ9_XzRKr341h5Q_QMjLQeaoyQ/exec';
+  // すぐアプリへ移動するのは、ホーム画面から開いたときだけ。
+  //  ・ウェブアプリとして開いた（standalone）
+  //  ・または ?go=1 で、このブラウザで説明を一度見ている
+  // メールやLINEからブラウザを切り替えて ?go=1 が引き継がれても、
+  // そのブラウザでは初めてなので、説明が出る。
+  (function () {
+    var KEY = 'entranceSeen-kakunin';
+    var standalone = navigator.standalone === true ||
+      (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var seen = false;
+    try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (standalone || (seen && /[?&]go=1/.test(location.search))) {
+      location.replace(APP_URL);
+      return;
+    }
+    // Androidのアプリ内タブはChromeと記録を共有するので、「見た」を残さない
+    if (!/^android-app:/.test(document.referrer)) {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+    try { history.replaceState(null, '', '?go=1'); } catch (e) {}
+  })();
+</script>
+<style>
+  body { margin: 0; padding: 20px; font-family: "游ゴシック", "Yu Gothic", sans-serif; font-weight: 700; color: #111; background: #fff; font-size: 18px; line-height: 1.7; }
+  main { max-width: 480px; margin: 0 auto; text-align: center; }
+  img { width: 112px; height: 112px; border-radius: 25px; }
+  h1 { font-size: 24px; margin: 8px 0 16px; }
+  p { margin: 20px 0 8px; font-size: 20px; }
+  section { text-align: left; border: 2px solid #173f73; border-radius: 12px; padding: 4px 16px 12px; margin-bottom: 16px; }
+  h2 { font-size: 19px; color: #173f73; margin: 10px 0 4px; }
+  ol { margin: 0; padding-left: 1.4em; }
+  a { display: block; background: #173f73; color: #fff; text-decoration: none; border-radius: 12px; padding: 14px; font-size: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icons/icon-180.png" alt="確認ポータルのアイコン">
+  <h1>確認ポータル</h1>
+  <a id="open" href="#">確認ポータルを開く</a>
+  <p>まだの方は、ホーム画面に追加してください</p>
+  <section>
+    <h2>iPhone（Safari）</h2>
+    <ol>
+      <li>共有ボタン（四角と上向き矢印）を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>右上の「追加」を押す</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Android（Chrome）</h2>
+    <ol>
+      <li>右上の「︙」を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>「追加」を押す</li>
+    </ol>
+  </section>
+</main>
+<script>document.getElementById('open').href = APP_URL;</script>
+</body>
+</html>
